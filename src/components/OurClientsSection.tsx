@@ -35,7 +35,7 @@ const testimonials = [
     company: "ToyLand India",
     rating: 5,
     result: "₹1CR+ Sales Generated",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+    image: "/lovable-uploads/25e0aa16-ef14-4bfa-95a7-e7b71c7d782a.png"
   },
   {
     quote: "We scaled our daily ad spend to ₹1L while doubling our ROAS. The team acts like true growth partners.",
@@ -108,16 +108,16 @@ const OurClientsSection = () => {
           })}
         </div>
 
-        {/* Premium Testimonials */}
+        {/* Premium Testimonials with Fixed Heights */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <div
               key={testimonial.author}
-              className="group relative animate-fade-in-up"
+              className="group relative animate-fade-in-up h-full"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
-              {/* Premium card with glassmorphism effect */}
-              <div className="relative bg-white/90 backdrop-blur-xl rounded-3xl p-8 border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-700 group-hover:-translate-y-3 overflow-hidden">
+              {/* Premium card with glassmorphism effect and fixed height */}
+              <div className="relative bg-white/90 backdrop-blur-xl rounded-3xl p-8 border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-700 group-hover:-translate-y-3 overflow-hidden h-full flex flex-col">
                 {/* Animated gradient background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 via-transparent to-pink-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                 
@@ -136,17 +136,22 @@ const OurClientsSection = () => {
                 </div>
                 
                 {/* Quote text with better typography */}
-                <blockquote className="relative text-gray-700 mb-8 text-lg leading-relaxed font-medium">
+                <blockquote className="relative text-gray-700 mb-8 text-lg leading-relaxed font-medium flex-grow">
                   "{testimonial.quote}"
                 </blockquote>
                 
                 {/* Author section with premium styling */}
-                <div className="relative flex items-center space-x-4 pt-6 border-t border-gray-100">
+                <div className="relative flex items-center space-x-4 pt-6 border-t border-gray-100 mt-auto">
                   <div className="relative">
                     <img 
                       src={testimonial.image} 
                       alt={testimonial.author}
                       className="w-14 h-14 rounded-2xl object-cover ring-4 ring-white shadow-lg group-hover:ring-purple-100 transition-all duration-500"
+                      onError={(e) => {
+                        console.log(`Failed to load image for ${testimonial.author}: ${testimonial.image}`);
+                        // Fallback to a default avatar if image fails to load
+                        (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(testimonial.author)}&background=6366f1&color=fff&size=56`;
+                      }}
                     />
                     <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
