@@ -80,7 +80,7 @@ const ClientLogosSection = () => {
               return (
                 <div
                   key={`${client.name}-${index}`}
-                  className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100 text-center min-w-[200px] flex-shrink-0 hover:-translate-y-2"
+                  className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100 text-center min-w-[200px] flex-shrink-0 hover:-translate-y-2 mb-8"
                 >
                   <div className={`w-16 h-16 bg-gradient-to-r ${client.color} rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg`}>
                     <Icon className="w-8 h-8 text-white" />
