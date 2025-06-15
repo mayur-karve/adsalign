@@ -1,5 +1,5 @@
 
-import { Star, TrendingUp, Award, Zap } from 'lucide-react';
+import { Star, TrendingUp, Award, Zap, Quote } from 'lucide-react';
 
 const clientStats = [
   {
@@ -57,88 +57,126 @@ const testimonials = [
 
 const OurClientsSection = () => {
   return (
-    <section id="clients" className="py-20 bg-gradient-to-br from-white to-gray-50 overflow-hidden relative">
-      {/* Background decorative elements */}
-      <div className="absolute top-20 left-20 w-40 h-40 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full opacity-5 blur-xl animate-float"></div>
-      <div className="absolute bottom-20 right-20 w-48 h-48 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full opacity-5 blur-xl animate-float-slow"></div>
+    <section id="clients" className="py-24 bg-gradient-to-br from-gray-50 via-white to-purple-50/30 relative overflow-hidden">
+      {/* Sophisticated background elements */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-purple-200/20 to-pink-200/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-gradient-to-r from-blue-200/20 to-purple-200/20 rounded-full blur-3xl"></div>
+      </div>
       
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-black mb-6">
-            Our <span className="text-gradient">Clients</span> Love Results
+        {/* Premium Section Header */}
+        <div className="text-center mb-20 animate-fade-in-up">
+          <div className="inline-flex items-center px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-purple-100 mb-6">
+            <Star className="w-4 h-4 text-purple-600 mr-2" />
+            <span className="text-sm font-medium text-purple-700">Client Success Stories</span>
+          </div>
+          
+          <h2 className="text-5xl md:text-6xl font-black mb-6 leading-tight">
+            What Our <span className="text-gradient">Clients</span> Say
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Real businesses, real growth, real testimonials. See how we've helped brands scale their success.
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            Real businesses achieving extraordinary growth with our performance marketing expertise
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+        {/* Premium Stats Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {clientStats.map((stat, index) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="group text-center animate-fade-in-up"
+                className="group animate-fade-in-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100 group-hover:-translate-y-2">
-                  <div className={`w-12 h-12 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className="w-6 h-6 text-white" />
+                <div className="relative bg-white/80 backdrop-blur-sm rounded-3xl p-8 text-center border border-white/50 shadow-lg hover:shadow-xl transition-all duration-700 group-hover:-translate-y-2">
+                  {/* Gradient overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  
+                  <div className={`relative w-16 h-16 bg-gradient-to-r ${stat.color} rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg`}>
+                    <Icon className="w-8 h-8 text-white" />
                   </div>
-                  <div className="text-2xl md:text-3xl font-bold text-gradient mb-2">{stat.number}</div>
-                  <div className="text-sm text-gray-600 font-medium">{stat.label}</div>
+                  
+                  <div className="relative">
+                    <div className="text-3xl lg:text-4xl font-black text-gradient mb-3">{stat.number}</div>
+                    <div className="text-sm font-medium text-gray-600 leading-tight">{stat.label}</div>
+                  </div>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Testimonials with Images */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Premium Testimonials */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <div
               key={testimonial.author}
-              className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-700 border border-gray-100 animate-fade-in-up relative overflow-hidden"
+              className="group relative animate-fade-in-up"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
-              {/* Animated background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-pink-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              {/* Content */}
-              <div className="relative z-10">
-                {/* Client Image */}
-                <div className="flex items-center mb-4">
-                  <img 
-                    src={testimonial.image} 
-                    alt={testimonial.author}
-                    className="w-12 h-12 rounded-full object-cover mr-4 ring-2 ring-purple-100 group-hover:ring-purple-300 transition-all duration-300"
-                  />
-                  {/* Rating stars */}
+              {/* Premium card with glassmorphism effect */}
+              <div className="relative bg-white/90 backdrop-blur-xl rounded-3xl p-8 border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-700 group-hover:-translate-y-3 overflow-hidden">
+                {/* Animated gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-50/50 via-transparent to-pink-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                
+                {/* Quote icon */}
+                <div className="relative mb-6">
+                  <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <Quote className="w-6 h-6 text-white" />
+                  </div>
+                  
+                  {/* Premium rating display */}
                   <div className="flex items-center space-x-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
                 </div>
                 
-                {/* Quote */}
-                <blockquote className="text-gray-700 mb-6 leading-relaxed italic">
+                {/* Quote text with better typography */}
+                <blockquote className="relative text-gray-700 mb-8 text-lg leading-relaxed font-medium">
                   "{testimonial.quote}"
                 </blockquote>
                 
-                {/* Author info */}
-                <div className="border-t border-gray-100 pt-4">
-                  <div className="font-semibold text-gray-900">{testimonial.author}</div>
-                  <div className="text-sm text-gray-600 mb-2">{testimonial.company}</div>
-                  <div className="text-sm font-medium text-transparent bg-gradient-to-r from-yummy-purple to-yummy-pink bg-clip-text">
-                    {testimonial.result}
+                {/* Author section with premium styling */}
+                <div className="relative flex items-center space-x-4 pt-6 border-t border-gray-100">
+                  <div className="relative">
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.author}
+                      className="w-14 h-14 rounded-2xl object-cover ring-4 ring-white shadow-lg group-hover:ring-purple-100 transition-all duration-500"
+                    />
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                      <div className="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex-1">
+                    <div className="font-bold text-gray-900 text-lg">{testimonial.author}</div>
+                    <div className="text-gray-600 text-sm mb-2">{testimonial.company}</div>
+                    <div className="inline-flex items-center px-3 py-1 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full">
+                      <span className="text-sm font-bold text-transparent bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text">
+                        {testimonial.result}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Premium CTA section */}
+        <div className="text-center mt-16 animate-fade-in-up" style={{ animationDelay: '1s' }}>
+          <div className="inline-flex items-center space-x-3 px-8 py-4 bg-white/80 backdrop-blur-sm rounded-full border border-purple-100 shadow-lg">
+            <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+            <span className="text-lg font-semibold text-transparent bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text">
+              Ready to join our success stories?
+            </span>
+            <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+          </div>
         </div>
       </div>
     </section>
