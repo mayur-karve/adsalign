@@ -99,24 +99,6 @@ const ClientLogosSection = () => {
           </div>
         </div>
 
-        {/* Trust Indicators */}
-        <div className="bg-gradient-to-r from-gray-50 to-purple-50 rounded-3xl p-8 text-center animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-gradient mb-2">100%</div>
-              <div className="text-gray-600">Transparent Reporting</div>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-gradient mb-2">24/7</div>
-              <div className="text-gray-600">Support & Optimization</div>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="text-3xl font-bold text-gradient mb-2">0</div>
-              <div className="text-gray-600">Setup Fees</div>
-            </div>
-          </div>
-        </div>
-
         {/* Call to Action */}
         <div className="text-center mt-12 animate-fade-in-up" style={{ animationDelay: '1s' }}>
           <p className="text-lg text-gray-600 mb-6">
