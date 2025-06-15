@@ -34,21 +34,24 @@ const testimonials = [
     author: "Priya Sharma",
     company: "ToyLand India",
     rating: 5,
-    result: "₹1CR+ Sales Generated"
+    result: "₹1CR+ Sales Generated",
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
   },
   {
     quote: "We scaled our daily ad spend to ₹1L while doubling our ROAS. The team acts like true growth partners.",
     author: "Rajesh Kumar",
     company: "EduTech Solutions",
     rating: 5,
-    result: "2X ROAS Improvement"
+    result: "2X ROAS Improvement",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
   },
   {
     quote: "Professional, transparent, and results-driven. They don't just run ads—they build sustainable growth strategies.",
     author: "Anita Patel",
     company: "Fashion Forward",
     rating: 5,
-    result: "300% Growth in 6 Months"
+    result: "300% Growth in 6 Months",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
   }
 ];
 
@@ -92,7 +95,7 @@ const OurClientsSection = () => {
           })}
         </div>
 
-        {/* Testimonials */}
+        {/* Testimonials with Images */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <div
@@ -105,11 +108,19 @@ const OurClientsSection = () => {
               
               {/* Content */}
               <div className="relative z-10">
-                {/* Rating stars */}
-                <div className="flex items-center space-x-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  ))}
+                {/* Client Image */}
+                <div className="flex items-center mb-4">
+                  <img 
+                    src={testimonial.image} 
+                    alt={testimonial.author}
+                    className="w-12 h-12 rounded-full object-cover mr-4 ring-2 ring-purple-100 group-hover:ring-purple-300 transition-all duration-300"
+                  />
+                  {/* Rating stars */}
+                  <div className="flex items-center space-x-1">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
                 </div>
                 
                 {/* Quote */}

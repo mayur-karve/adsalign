@@ -41,7 +41,7 @@ const OnboardingSection = () => {
           <div className="inline-block">
             <h2 className="text-5xl md:text-6xl font-black mb-6 relative">
               How It <span className="text-gradient relative">Starts
-                <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-yummy-purple to-yummy-pink rounded-full animate-shimmer"></div>
+                <div className="absolute -bottom-3 left-0 w-full h-2 bg-gradient-to-r from-yummy-purple to-yummy-pink rounded-full opacity-80"></div>
               </span>
             </h2>
           </div>
@@ -55,9 +55,9 @@ const OnboardingSection = () => {
           {/* Connecting line for desktop */}
           <div className="hidden md:block absolute top-24 left-1/2 transform -translate-x-1/2 w-full max-w-4xl">
             <div className="flex justify-between items-center px-20">
-              <div className="flex-1 h-1 bg-gradient-to-r from-purple-300 to-blue-300 rounded-full animate-shimmer"></div>
+              <div className="flex-1 h-2 bg-gradient-to-r from-purple-300 to-blue-300 rounded-full opacity-60"></div>
               <div className="w-4 h-4 bg-blue-400 rounded-full mx-8"></div>
-              <div className="flex-1 h-1 bg-gradient-to-r from-blue-300 to-pink-300 rounded-full animate-shimmer"></div>
+              <div className="flex-1 h-2 bg-gradient-to-r from-blue-300 to-pink-300 rounded-full opacity-60"></div>
             </div>
           </div>
 

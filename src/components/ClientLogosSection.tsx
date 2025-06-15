@@ -71,30 +71,32 @@ const ClientLogosSection = () => {
           </p>
         </div>
 
-        {/* Client Logos Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-          {clientLogos.map((client, index) => {
-            const Icon = client.icon;
-            return (
-              <div
-                key={client.name}
-                className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100 text-center animate-fade-in-up hover:-translate-y-2"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className={`w-16 h-16 bg-gradient-to-r ${client.color} rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg`}>
-                  <Icon className="w-8 h-8 text-white" />
+        {/* Scrolling Client Logos */}
+        <div className="mb-12 overflow-hidden">
+          <div className="flex space-x-8 scroll-right-to-left">
+            {/* Double the logos for seamless scrolling */}
+            {[...clientLogos, ...clientLogos].map((client, index) => {
+              const Icon = client.icon;
+              return (
+                <div
+                  key={`${client.name}-${index}`}
+                  className="group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100 text-center min-w-[200px] flex-shrink-0 hover:-translate-y-2"
+                >
+                  <div className={`w-16 h-16 bg-gradient-to-r ${client.color} rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg`}>
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
+                  
+                  <h3 className="font-bold text-gray-900 mb-1 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-yummy-purple group-hover:to-yummy-pink group-hover:bg-clip-text transition-all duration-500">
+                    {client.name}
+                  </h3>
+                  
+                  <p className="text-sm text-gray-500 group-hover:text-gray-600 transition-colors duration-300">
+                    {client.industry}
+                  </p>
                 </div>
-                
-                <h3 className="font-bold text-gray-900 mb-1 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-yummy-purple group-hover:to-yummy-pink group-hover:bg-clip-text transition-all duration-500">
-                  {client.name}
-                </h3>
-                
-                <p className="text-sm text-gray-500 group-hover:text-gray-600 transition-colors duration-300">
-                  {client.industry}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Trust Indicators */}
