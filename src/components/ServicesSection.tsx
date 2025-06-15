@@ -1,42 +1,30 @@
 
-import { Palette, Code, Smartphone, Zap, Users, TrendingUp } from 'lucide-react';
+import { BarChart3, Lightbulb, Palette, Code } from 'lucide-react';
 
 const services = [
   {
-    icon: Palette,
-    title: "UI/UX Design",
-    description: "Beautiful, intuitive designs that users love to interact with.",
+    icon: BarChart3,
+    title: "Performance Marketing",
+    description: "Maximize every rupee spent on paid ads—get expert-driven performance marketing that scales!",
     color: "from-purple-500 to-pink-500"
+  },
+  {
+    icon: Lightbulb,
+    title: "Creative Strategy",
+    description: "The right creatives make all the difference—get scroll-stopping ads that sell! We go beyond design—we craft strategies that drive conversions.",
+    color: "from-blue-500 to-purple-500"
+  },
+  {
+    icon: Palette,
+    title: "Creative Design",
+    description: "The perfect blend of creativity & strategy—designs that stop the scroll and drive action.",
+    color: "from-pink-500 to-orange-500"
   },
   {
     icon: Code,
     title: "Web Development",
-    description: "Fast, responsive websites built with modern technologies.",
-    color: "from-blue-500 to-purple-500"
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Apps",
-    description: "Native and cross-platform mobile applications.",
-    color: "from-pink-500 to-orange-500"
-  },
-  {
-    icon: Zap,
-    title: "Performance",
-    description: "Lightning-fast optimization and performance tuning.",
-    color: "from-yellow-500 to-orange-500"
-  },
-  {
-    icon: Users,
-    title: "User Research",
-    description: "Data-driven insights to understand your users better.",
+    description: "Build high-performance landing pages & websites designed to drive sales and maximize ROI.",
     color: "from-green-500 to-blue-500"
-  },
-  {
-    icon: TrendingUp,
-    title: "Growth Strategy",
-    description: "Strategic planning to scale your digital presence.",
-    color: "from-indigo-500 to-purple-500"
   }
 ];
 
@@ -47,16 +35,16 @@ const ServicesSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-black mb-6">
-            What we do <span className="text-gradient">best</span>
+            Our <span className="text-gradient">Services</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We combine creativity with technology to deliver exceptional digital experiences 
-            that drive results and delight users.
+            We combine data-driven strategies with creative excellence to deliver 
+            exceptional results that drive growth and maximize your ad spend ROI.
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (

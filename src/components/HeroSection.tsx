@@ -1,7 +1,15 @@
 
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, TrendingUp } from 'lucide-react';
 
 const HeroSection = () => {
+  const openCalendly = () => {
+    if (window.Calendly) {
+      window.Calendly.initPopupWidget({
+        url: 'https://calendly.com/your-link' // Replace with your actual Calendly link
+      });
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50">
       {/* Animated Background Elements */}
@@ -13,54 +21,50 @@ const HeroSection = () => {
       </div>
 
       <div className="container mx-auto px-6 py-20 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-5xl mx-auto">
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 mb-8 animate-scale-in">
-            <Sparkles className="w-4 h-4 text-yummy-purple" />
-            <span className="text-sm font-medium text-gray-700">Digital Design Agency</span>
+            <TrendingUp className="w-4 h-4 text-yummy-purple" />
+            <span className="text-sm font-medium text-gray-700">Performance Marketing Agency</span>
           </div>
 
           {/* Main Heading */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 animate-fade-in-up">
-            <span className="block">We create</span>
-            <span className="block text-gradient">yummy</span>
-            <span className="block">experiences</span>
+            <span className="block">Scale Faster With</span>
+            <span className="block text-gradient">High-Performance</span>
+            <span className="block">Ad Strategies</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            We're a creative digital agency that designs and develops beautiful, 
-            user-friendly experiences that people love to use.
+          <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            We are not just another agency—we act as your <strong>Chief Marketing Officer</strong>, 
+            ensuring profitable ad strategies and long-term growth.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <button className="group bg-gradient-to-r from-yummy-purple to-yummy-pink text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center space-x-2">
-              <span>Start Your Project</span>
+            <button 
+              onClick={openCalendly}
+              className="group bg-gradient-to-r from-yummy-purple to-yummy-pink text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center space-x-2"
+            >
+              <span>💡 Talk to Our Experts & Scale Your Ads Profitably</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button className="bg-white/80 backdrop-blur-sm text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:shadow-lg transition-all duration-300">
-              View Our Work
             </button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+          {/* Social Proof Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">200+</div>
-              <div className="text-gray-600 font-medium">Projects Completed</div>
+              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">₹1CR+</div>
+              <div className="text-gray-600 font-medium">Monthly Sales Managed</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">50+</div>
-              <div className="text-gray-600 font-medium">Happy Clients</div>
+              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">₹1L/day</div>
+              <div className="text-gray-600 font-medium">Budget Scaled for EdTech</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">5+</div>
-              <div className="text-gray-600 font-medium">Years Experience</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">24/7</div>
-              <div className="text-gray-600 font-medium">Support</div>
+              <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">5X</div>
+              <div className="text-gray-600 font-medium">Average ROAS Improvement</div>
             </div>
           </div>
         </div>

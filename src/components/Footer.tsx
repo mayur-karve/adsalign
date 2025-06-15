@@ -1,72 +1,79 @@
 
-import { Heart, Instagram, Twitter, Dribbble, Github } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
+  const openCalendly = () => {
+    if (window.Calendly) {
+      window.Calendly.initPopupWidget({
+        url: 'https://calendly.com/your-link' // Replace with your actual Calendly link
+      });
+    }
+  };
+
   return (
     <footer className="bg-gray-900 text-white py-16">
       <div className="container mx-auto px-6">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Logo and Description */}
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-6">
               <div className="w-8 h-8 bg-gradient-to-r from-yummy-purple to-yummy-pink rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">Y</span>
+                <span className="text-white font-bold text-sm">A</span>
               </div>
-              <span className="text-2xl font-bold">YummyGum</span>
+              <span className="text-2xl font-bold">AdsAlign.io</span>
             </div>
-            <p className="text-gray-400 leading-relaxed mb-6 max-w-md">
-              We're a creative digital agency that designs and develops beautiful, 
-              user-friendly experiences that people love to use.
+            <p className="text-gray-400 mb-6 max-w-md">
+              We act as your Chief Marketing Officer, ensuring profitable ad strategies 
+              and long-term growth. Scale faster with high-performance ad strategies.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 bg-white/10 hover:bg-gradient-to-r hover:from-yummy-purple hover:to-yummy-pink rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/10 hover:bg-gradient-to-r hover:from-yummy-purple hover:to-yummy-pink rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/10 hover:bg-gradient-to-r hover:from-yummy-purple hover:to-yummy-pink rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <Dribbble className="w-5 h-5" />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/10 hover:bg-gradient-to-r hover:from-yummy-purple hover:to-yummy-pink rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
-                <Github className="w-5 h-5" />
-              </a>
-            </div>
+            <button 
+              onClick={openCalendly}
+              className="bg-gradient-to-r from-yummy-purple to-yummy-pink text-white px-6 py-3 rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all duration-300"
+            >
+              💡 Book a Strategy Call
+            </button>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-lg mb-6">Quick Links</h4>
-            <ul className="space-y-3">
-              <li><a href="#work" className="text-gray-400 hover:text-white transition-colors">Our Work</a></li>
-              <li><a href="#about" className="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul className="space-y-2">
               <li><a href="#services" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
+              <li><a href="#onboarding" className="text-gray-400 hover:text-white transition-colors">How It Works</a></li>
+              <li><a href="#case-studies" className="text-gray-400 hover:text-white transition-colors">Case Studies</a></li>
+              <li><a href="#faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
               <li><a href="#contact" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Contact Info */}
           <div>
-            <h4 className="font-bold text-lg mb-6">Services</h4>
-            <ul className="space-y-3">
-              <li><span className="text-gray-400">UI/UX Design</span></li>
-              <li><span className="text-gray-400">Web Development</span></li>
-              <li><span className="text-gray-400">Mobile Apps</span></li>
-              <li><span className="text-gray-400">Branding</span></li>
-            </ul>
+            <h4 className="text-lg font-semibold mb-4">Contact</h4>
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3">
+                <Mail className="w-4 h-4 text-yummy-purple" />
+                <span className="text-gray-400">hello@adsalign.io</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Phone className="w-4 h-4 text-yummy-purple" />
+                <span className="text-gray-400">+91 98765 43210</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <MapPin className="w-4 h-4 text-yummy-purple" />
+                <span className="text-gray-400">Mumbai, India</span>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between">
-          <div className="flex items-center space-x-2 text-gray-400 mb-4 md:mb-0">
-            <span>Made with</span>
-            <Heart className="w-4 h-4 text-red-500" />
-            <span>by YummyGum</span>
-          </div>
-          <div className="text-gray-400 text-sm">
-            © 2024 YummyGum. All rights reserved.
+        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-gray-400 text-sm">
+            © 2024 AdsAlign.io. All rights reserved.
+          </p>
+          <div className="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>
           </div>
         </div>
       </div>
